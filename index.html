@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta - Posicionamento Digital + IA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a0a;
+    color: #e0e0e0;
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 50% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 60%);
+    animation: pulse 8s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #818cf8;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    max-width: 700px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, #818cf8, #6366f1, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: #888;
+    max-width: 520px;
+    margin-top: 24px;
+    position: relative;
+    z-index: 1;
+    font-weight: 300;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #555;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  .scroll-indicator svg {
+    width: 20px;
+    height: 20px;
+    stroke: #555;
+  }
+
+  /* SECTIONS */
+  section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #6366f1;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    color: #888;
+    max-width: 600px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  /* PROBLEM */
+  .problem-section {
+    border-top: 1px solid #1a1a1a;
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .problem-card {
+    background: #111;
+    border: 1px solid #1a1a1a;
+    border-radius: 16px;
+    padding: 28px;
+    transition: border-color 0.3s;
+  }
+
+  .problem-card:hover {
+    border-color: #2a2a2a;
+  }
+
+  .problem-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .problem-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .problem-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  /* COMPARE */
+  .compare-section {
+    border-top: 1px solid #1a1a1a;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+  }
+
+  .compare-table th {
+    text-align: left;
+    padding: 16px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #555;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .compare-table th:nth-child(2) { color: #ef4444; }
+  .compare-table th:nth-child(3) { color: #818cf8; }
+
+  .compare-table td {
+    padding: 16px 20px;
+    font-size: 15px;
+    border-bottom: 1px solid #111;
+  }
+
+  .compare-table td:first-child {
+    color: #999;
+    font-weight: 400;
+  }
+
+  .compare-table td:nth-child(2) {
+    color: #666;
+  }
+
+  .compare-table td:nth-child(3) {
+    color: #c4b5fd;
+    font-weight: 500;
+  }
+
+  /* DELIVERABLES */
+  .deliver-section {
+    border-top: 1px solid #1a1a1a;
+  }
+
+  .deliver-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .deliver-card {
+    background: #111;
+    border: 1px solid #1a1a1a;
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    transition: border-color 0.3s;
+  }
+
+  .deliver-card:hover {
+    border-color: rgba(99, 102, 241, 0.3);
+  }
+
+  .deliver-number {
+    font-size: 36px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #6366f1, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    min-width: 48px;
+  }
+
+  .deliver-content h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .deliver-content p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.6;
+  }
+
+  .deliver-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .deliver-tag {
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    background: rgba(99, 102, 241, 0.1);
+    color: #818cf8;
+    border: 1px solid rgba(99, 102, 241, 0.15);
+  }
+
+  /* PRICE */
+  .price-section {
+    border-top: 1px solid #1a1a1a;
+    text-align: center;
+  }
+
+  .price-box {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(139, 92, 246, 0.05));
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 24px;
+    padding: 48px 32px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .price-value {
+    font-size: 56px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .price-value small {
+    font-size: 24px;
+    font-weight: 400;
+    color: #666;
+  }
+
+  .price-note {
+    font-size: 15px;
+    color: #818cf8;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  .price-detail {
+    font-size: 14px;
+    color: #555;
+    margin-top: 20px;
+    line-height: 1.7;
+  }
+
+  .price-includes {
+    text-align: left;
+    max-width: 320px;
+    margin: 28px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .price-includes li {
+    list-style: none;
+    font-size: 14px;
+    color: #aaa;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .price-includes li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6366f1;
+    flex-shrink: 0;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 16px 40px;
+    background: linear-gradient(135deg, #6366f1, #7c3aed);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(99, 102, 241, 0.3);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid #1a1a1a;
+    color: #333;
+    font-size: 13px;
+  }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    .deliver-card { flex-direction: column; gap: 12px; }
+    .compare-table { font-size: 13px; }
+    .compare-table th, .compare-table td { padding: 12px 10px; }
+    .price-value { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Seu posicionamento digital<br><span>constru&iacute;do por IA</span></h1>
+  <p class="hero-sub">Estrat&eacute;gia completa + equipe de cria&ccedil;&atilde;o de conte&uacute;do com IA no seu computador. Sem depender de ningu&eacute;m.</p>
+  <div class="scroll-indicator">
+    <span>saiba mais</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</div>
+
+
+
+<!-- ENTREGAS -->
+<section class="deliver-section">
+  <div class="section-label">O que voc&ecirc; recebe</div>
+  <h2 class="section-title">O que est&aacute; incluso</h2>
+  <p class="section-desc">Estrat&eacute;gia pronta + squad de conte&uacute;do configurado + direcionamento pra voc&ecirc; nunca ficar travado.</p>
+  <div class="deliver-grid">
+    <div class="deliver-card">
+      <div class="deliver-number">01</div>
+      <div class="deliver-content">
+        <h3>Posicionamento digital completo</h3>
+        <p>Pesquisa de mercado do seu nicho, an&aacute;lise de concorr&ecirc;ncia, estrat&eacute;gia de marca pessoal e estrat&eacute;gia de conte&uacute;do. Tudo desenhado sob medida pra voc&ecirc; se posicionar como refer&ecirc;ncia na sua &aacute;rea.</p>
+        <div class="deliver-tags">
+          <span class="deliver-tag">Pesquisa de mercado</span>
+          <span class="deliver-tag">Marca pessoal</span>
+          <span class="deliver-tag">Estrat&eacute;gia de conte&uacute;do</span>
+          <span class="deliver-tag">An&aacute;lise de concorr&ecirc;ncia</span>
+        </div>
+      </div>
+    </div>
+    <div class="deliver-card">
+      <div class="deliver-number">02</div>
+      <div class="deliver-content">
+        <h3>Squad de cria&ccedil;&atilde;o de conte&uacute;do com IA</h3>
+        <p>Uma equipe de agentes de IA focada em cria&ccedil;&atilde;o de conte&uacute;do, configurada no seu computador. Gera ideias, roteiros, hooks e textos prontos pra voc&ecirc; gravar. Voc&ecirc; pede, a IA entrega.</p>
+        <div class="deliver-tags">
+          <span class="deliver-tag">Ideias de conte&uacute;do</span>
+          <span class="deliver-tag">Roteiros prontos</span>
+          <span class="deliver-tag">Hooks e copys</span>
+        </div>
+      </div>
+    </div>
+    <div class="deliver-card">
+      <div class="deliver-number">03</div>
+      <div class="deliver-content">
+        <h3>Direcionamento no AIOS</h3>
+        <p>Voc&ecirc; aprende como usar o AIOS &mdash; criar agentes especializados, montar squads para diferentes &aacute;reas do seu neg&oacute;cio, automatizar processos da cl&iacute;nica e identificar oportunidades que voc&ecirc; nem imaginava que a IA poderia resolver.</p>
+        <div class="deliver-tags">
+          <span class="deliver-tag">Criar agentes</span>
+          <span class="deliver-tag">Montar squads</span>
+          <span class="deliver-tag">Automatizar processos</span>
+          <span class="deliver-tag">Autonomia total</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="price-section">
+  <div class="section-label">Escolha seu plano</div>
+  <h2 class="section-title">Duas op&ccedil;&otilde;es pra voc&ecirc;</h2>
+  <div style="display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; max-width: 800px; margin: 0 auto;">
+
+    <!-- PLANO 1 -->
+    <div class="price-box" style="flex: 1; min-width: 280px; max-width: 380px; opacity: 0.85;">
+      <div style="font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #888; margin-bottom: 16px;">Direcionamento AIOS</div>
+      <div class="price-value"><small>R$</small> 797</div>
+      <ul class="price-includes">
+        <li>Reuni&atilde;o de 2h30 de direcionamento</li>
+        <li>Entender como conversar com a IA de forma eficiente</li>
+        <li>Entender como criar agentes especializados</li>
+        <li>Entender como criar squads para o seu neg&oacute;cio</li>
+        <li>Identificar pontos de automa&ccedil;&atilde;o na empresa</li>
+        <li>Autonomia pra rodar sozinho</li>
+      </ul>
+      <a href="#" class="cta-btn" style="background: #333; font-size: 14px; padding: 14px 32px;">Quero esse</a>
+    </div>
+
+    <!-- PLANO 2 -->
+    <div class="price-box" style="flex: 1; min-width: 280px; max-width: 380px; position: relative; border-color: rgba(99, 102, 241, 0.5);">
+      <div style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #6366f1, #7c3aed); padding: 6px 20px; border-radius: 100px; font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap;">Mais escolhido</div>
+      <div style="font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #818cf8; margin-bottom: 16px;">Posicionamento Digital</div>
+      <div class="price-value"><small>R$</small> 1.997</div>
+      <ul class="price-includes">
+        <li>Tudo do plano anterior +</li>
+        <li>Pesquisa de mercado do seu nicho</li>
+        <li>Posicionamento de marca pessoal</li>
+        <li>Estrat&eacute;gia de conte&uacute;do completa</li>
+        <li>Squad de cria&ccedil;&atilde;o de conte&uacute;do com IA</li>
+        <li>An&aacute;lise de concorr&ecirc;ncia</li>
+      </ul>
+      <a href="#" class="cta-btn">Quero esse</a>
+    </div>
+
+  </div>
+
+  <!-- BONUS -->
+  <div style="max-width: 600px; margin: 48px auto 0; background: #111; border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 16px; padding: 32px; text-align: center;">
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #818cf8; margin-bottom: 12px;">B&ocirc;nus incluso nos dois planos</div>
+    <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 12px;">Clone de IA de uma refer&ecirc;ncia &agrave; sua escolha</h3>
+    <p style="font-size: 14px; color: #888; line-height: 1.7; max-width: 480px; margin: 0 auto;">Voc&ecirc; escolhe uma personalidade de refer&ecirc;ncia &mdash; pode ser um Elon Musk, um Lair Ribeiro, um Fl&aacute;vio Augusto, ou qualquer outra mente que admire &mdash; e eu crio um clone de IA dessa pessoa pra voc&ecirc; consultar sempre que precisar. Como ter um mentor dispon&iacute;vel 24h no seu computador.</p>
+  </div>
+
+</section>
+
+<footer>
+  Proposta v&aacute;lida por 7 dias &middot; LS Digital
+</footer>
+
+</body>
+</html>
